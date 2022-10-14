@@ -29,7 +29,11 @@ If you have not pulled your image recently, you may still be on a sha that is st
 
 ## What's the fix?
 
-Upgrade your host Docker to [20.10.10](https://github.com/moby/moby/releases/tag/v20.10.10) or newer or switch to a `focal` image variant.
+Either
+1. Upgrade your host Docker to [20.10.10](https://github.com/moby/moby/releases/tag/v20.10.10) or newer
+1. Switch to a `focal` image variant.
+
+### Potential workaround
 
 Alternatively, if neither of those is an option for some reason, you may be able to invoke Docker with an argument like `docker run --security-opt seccomp=allow_clone3.json`. See the resources below. This has not been verified.
 * https://docs.docker.com/engine/security/seccomp/
