@@ -15,7 +15,7 @@ This [PR](https://github.com/adoptium/containers/pull/212) for issue [82](https:
 
 **This means that `7.4.1` and older tags are Ubuntu Focal (20.04) and `7.4.2` and newer tags are Ubuntu Jammy (22.04).**
 
-The fact this project did not pin to a specific OS isn't a best practice, but the impact of this wasn't fully appreciated until after the breakage. One of the most significant problems discovered with this upgrade was mentioned in upstream issue [215](https://github.com/adoptium/containers/issues/215). @roumigus did some excellent research [here](https://github.com/adoptium/containers/issues/215#issuecomment-1142046045), which will be restated and expanded upon here, for posterity.
+The fact this project did not pin to a specific OS isn't a best practice, but the impact of this wasn't fully appreciated until after the breakage. One of the most significant problems discovered with this upgrade was mentioned in upstream issue [215](https://github.com/adoptium/containers/issues/215). [@roumigus](https://github.com/roumigus) did some excellent research [here](https://github.com/adoptium/containers/issues/215#issuecomment-1142046045), which will be restated and expanded upon here, for posterity.
 
 glibc 2.34 and newer contain [this commit](https://sourceware.org/git/?p=glibc.git;a=commit;h=d8ea0d0168b190bdf138a20358293c939509367f), which defaults to using `clone3`. Ubuntu Jammy ships with 2.35, and thus contains this change in behavior. This meant that newer versions of glibc expected the `clone3` system call to be available, which was not in Docker until [this](https://github.com/moby/moby/pull/42681) change in Docker (fix for [42680](https://github.com/moby/moby/issues/42680)).
 
