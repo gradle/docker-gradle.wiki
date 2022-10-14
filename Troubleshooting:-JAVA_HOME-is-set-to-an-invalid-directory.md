@@ -35,7 +35,7 @@ Either
 
 ### Potential workaround
 
-Alternatively, if neither of those is an option for some reason, you may be able to invoke Docker with an argument like `docker run --security-opt-seccomp=allow_clone3.json`. The JSON file should contain the same [change](https://github.com/moby/moby/commit/9f6b562dd12ef7b1f9e2f8e6f2ab6477790a6594) as the fix.
+Alternatively, if neither of those is an option for some reason, you may be able to invoke Docker with an argument like `docker run --security-opt-seccomp=allow_clone3.json`. The JSON file should contain the same [change](https://github.com/moby/moby/commit/9f6b562dd12ef7b1f9e2f8e6f2ab6477790a6594) as the Docker fix.
 
 ```json
 {
