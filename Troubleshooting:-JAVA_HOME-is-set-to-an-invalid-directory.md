@@ -35,7 +35,24 @@ Either
 
 ### Potential workaround
 
-Alternatively, if neither of those is an option for some reason, you may be able to invoke Docker with an argument like `docker run --security-opt seccomp=allow_clone3.json`. See the resources below. This has not been verified.
+Alternatively, if neither of those is an option for some reason, you may be able to invoke Docker with an argument like `docker run --security-opt-seccomp=allow_clone3.json`. The JSON file should contain the same [change](https://github.com/moby/moby/commit/9f6b562dd12ef7b1f9e2f8e6f2ab6477790a6594) as the fix.
+
+```json
+{
+    "names": [
+        "clone3"
+    ],
+    "action": "SCMP_ACT_ERRNO",
+    "errnoRet": 38,
+    "excludes": {
+        "caps": [
+            "CAP_SYS_ADMIN"
+        ]
+    }
+},
+```
+
+See the resources below. This has not been verified.
 * https://docs.docker.com/engine/security/seccomp/
 * https://github.com/moby/moby/blob/master/profiles/seccomp/default.json
 * https://github.com/moby/moby/blob/master/profiles/seccomp/default_linux.go
