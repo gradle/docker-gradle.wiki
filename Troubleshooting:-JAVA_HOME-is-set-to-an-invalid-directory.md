@@ -13,7 +13,7 @@ then this article will likely be useful to you.
 
 This [PR](https://github.com/adoptium/containers/pull/212) for issue [82](https://github.com/adoptium/containers/issues/82) in eclipse-temurin (the base image for these images) changed the default tags from Ubuntu Focal (20.04) to Ubuntu Jammy (22.04). Since at the time, this project was not using tags in the `FROM` statements that pinned them to Focal, on 22-05-26, [this PR](https://github.com/docker-library/official-images/pull/12516) then [triggered](https://github.com/docker-library/repo-info/commit/06ec1ab3ea5b085a93537ee64ea1b09b7b3bba85) new Gradle images to be published based on Jammy automatically. This is because the build system managed by the Docker Library team automatically rebuilds downstream images so that things like vulnerability patches can be automatically applied.
 
-This means that `7.4.1` and older tags are Ubuntu Focal (20.04) and `7.4.2` and newer tags are Ubuntu Jammy (22.04).
+**This means that `7.4.1` and older tags are Ubuntu Focal (20.04) and `7.4.2` and newer tags are Ubuntu Jammy (22.04).**
 
 The fact this project did not pin to a specific OS isn't a best practice, but the impact of this wasn't fully appreciated until after the breakage. One of the most significant problems discovered with this upgrade was mentioned in upstream issue [215](https://github.com/adoptium/containers/issues/215). @roumigus did some excellent research [here](https://github.com/adoptium/containers/issues/215#issuecomment-1142046045), which will be restated and expanded upon here, for posterity.
 
